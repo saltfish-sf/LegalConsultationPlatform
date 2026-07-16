@@ -1,0 +1,73 @@
+﻿@model LegalConsultationPlatform.ViewModels.RegisterViewModel
+@{
+    ViewBag.Title = "用户注册";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <h3 class="panel-title">普通用户注册</h3>
+                </div>
+                <div class="panel-body">
+                    @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+                    {
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="form-group">
+                            <label>用户名</label>
+                            @Html.TextBoxFor(m => m.Username, new { @class = "form-control", placeholder = "请输入用户名" })
+                            @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>密码</label>
+                            @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "请输入密码（至少6位）" })
+                            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>确认密码</label>
+                            @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control", placeholder = "请再次输入密码" })
+                            @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>手机号</label>
+                            @Html.TextBoxFor(m => m.Phone, new { @class = "form-control", placeholder = "请输入手机号" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>邮箱</label>
+                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "请输入邮箱" })
+                        </div>
+
+                        @Html.HiddenFor(m => m.Role, new { Value = "User" })
+
+                        <div class="form-group">
+                            <label>验证码</label>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    @Html.TextBoxFor(m => m.VerificationCode, new { @class = "form-control", placeholder = "请输入验证码" })
+                                </div>
+                                <div class="col-md-6">
+                                    <img src="@Url.Action("GetVerificationCode", "Account")"
+                                         onclick="this.src='@Url.Action("GetVerificationCode", "Account")?t='+new Date().getTime()"
+                                         style="cursor:pointer; height:34px;" title="点击刷新验证码" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-block">注册</button>
+                    }
+
+                    <div style="margin-top:15px;">
+                        <p>已有账号？ <a href="@Url.Action("Login", "Account")">返回登录</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

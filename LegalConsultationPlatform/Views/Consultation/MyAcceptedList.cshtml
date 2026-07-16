@@ -1,0 +1,88 @@
+﻿@model List<LegalConsultationPlatform.Models.Consultations>
+@{
+    ViewBag.Title = "我的接单";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <h2>我的接单列表</h2>
+    <hr />
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            <p>您还没有接受任何咨询</p>
+            <a href="@Url.Action("AvailableList", "Consultation")" class="btn btn-primary">查看可接咨询</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6">
+                    <div class="panel @(item.Status == "进行中" ? "panel-info" : "panel-success")">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                咨询 #@item.ConsultationID - @item.ProblemType
+                                <span class="badge pull-right">@item.Status</span>
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            <p>
+                                <strong>内容：</strong>
+                                @if (item.Content.Length > 100)
+                                {
+                                    @item.Content.Substring(0, 100)<span>...</span>
+                                }
+                                else
+                                {
+                                    @item.Content
+                                }
+                            </p>
+                            <p><strong>创建时间：</strong>@item.CreateTime.ToString("yyyy-MM-dd HH:mm")</p>
+                            @if (item.EndTime.HasValue)
+                            {
+                                <p><strong>结束时间：</strong>@item.EndTime.Value.ToString("yyyy-MM-dd HH:mm")</p>
+                            }
+                            <hr />
+                            <a href="@Url.Action("Detail", "Consultation", new { id = item.ConsultationID })"
+                               class="btn btn-primary btn-sm">
+                                @(item.Status == "进行中" ? "进入咨询" : "查看详情")
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- 数据统计 -->
+        <div class="panel panel-default" style="margin-top: 20px;">
+            <div class="panel-heading">
+                <h3 class="panel-title">数据统计</h3>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="well text-center">
+                            <h3>@Model.Count()</h3>
+                            <p>总接单量</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="well text-center">
+                            <h3>@Model.Count(c => c.Status == "进行中")</h3>
+                            <p>进行中</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="well text-center">
+                            <h3>@Model.Count(c => c.Status == "已完成")</h3>
+                            <p>已完成</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

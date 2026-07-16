@@ -1,0 +1,58 @@
+﻿@model LegalConsultationPlatform.ViewModels.ConsultationCreateViewModel
+@{
+    ViewBag.Title = "发起法律咨询";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <h2>发起法律咨询</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="panel panel-primary">
+                <div class="panel-body">
+                    @using (Html.BeginForm("Create", "Consultation", FormMethod.Post))
+                    {
+                        <div class="form-group">
+                            <label>问题类型</label>
+                            <select name="ProblemType" class="form-control" required>
+                                <option value="">请选择问题类型</option>
+                                <option value="民事">民事法律</option>
+                                <option value="刑事">刑事法律</option>
+                                <option value="劳动法">劳动法</option>
+                                <option value="行政法">行政法</option>
+                                <option value="公司法">公司法</option>
+                                <option value="知识产权">知识产权</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>咨询内容</label>
+                            <textarea name="Content" class="form-control" rows="8"
+                                      placeholder="请详细描述您的法律问题..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">提交咨询</button>
+                        <a href="@Url.Action("MyConsultations", "Consultation")" class="btn btn-default">返回</a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="panel panel-info">
+                <div class="panel-heading">咨询说明</div>
+                <div class="panel-body">
+                    <ul>
+                        <li>请选择正确的法律问题类型</li>
+                        <li>详细描述您的问题，便于律师准确解答</li>
+                        <li>提交后将由专业律师为您解答</li>
+                        <li>咨询过程中可以随时补充信息</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

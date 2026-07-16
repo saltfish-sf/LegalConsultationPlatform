@@ -1,0 +1,127 @@
+﻿@model LegalConsultationPlatform.ViewModels.ConsultationDetailViewModel
+@{
+    ViewBag.Title = "咨询详情";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        咨询详情 - @Model.ProblemType
+                        <span class="badge pull-right">@Model.Status</span>
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="well">
+                        <p><strong>咨询用户：</strong>@Model.UserName</p>
+                        <p><strong>咨询时间：</strong>@Model.CreateTime.ToString("yyyy-MM-dd HH:mm:ss")</p>
+                        <hr />
+                        <p><strong>问题描述：</strong></p>
+                        <p>@Model.Content</p>
+                    </div>
+
+                    <!-- 聊天消息区域 -->
+                    <div class="chat-area" style="max-height: 400px; overflow-y: auto; margin-bottom: 20px;">
+                        @if (Model.Messages != null && Model.Messages.Count > 0)
+                        {
+                            foreach (var msg in Model.Messages)
+                            {
+                                <div class="@(msg.IsCurrentUser ? "text-right" : "text-left")" style="margin-bottom: 15px;">
+                                    <div style="display: inline-block; max-width: 70%; padding: 10px; border-radius: 10px;
+                                         @(msg.IsCurrentUser ? "background-color: #d9edf7; color: #31708f;" : "background-color: #f5f5f5; color: #333;")">
+                                        <strong>@msg.SenderName</strong>
+                                        <p style="margin: 5px 0;">@msg.Content</p>
+                                        <small class="text-muted">@msg.SendTime.ToString("MM-dd HH:mm")</small>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p class="text-center text-muted">暂无消息记录</p>
+                        }
+                    </div>
+
+                    <!-- 发送消息 -->
+                    @if (Model.Status == "进行中")
+                    {
+                        using (Html.BeginForm("SendMessage", "Consultation", FormMethod.Post))
+                        {
+                            @Html.Hidden("ConsultationID", Model.ConsultationID)
+                            <div class="input-group">
+                                <input type="text" name="Content" class="form-control" placeholder="输入消息..." required />
+                                <span class="input-group-btn">
+                                    <button type="submit" class="btn btn-primary">发送</button>
+                                </span>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="text-center" style="margin-bottom: 20px;">
+                @if (Model.Status == "进行中" && Session["Role"] != null && Session["Role"].ToString() == "User")
+                {
+                    <a href="@Url.Action("EndConsultation", "Consultation", new { id = Model.ConsultationID })"
+                       class="btn btn-warning"
+                       onclick="return confirm('确定要结束本次咨询吗？')">
+                        结束咨询
+                    </a>
+                }
+
+                @if (Model.Status == "已完成" && Session["Role"] != null && Session["Role"].ToString() == "User")
+                {
+                    <a href="@Url.Action("Review", "Consultation", new { id = Model.ConsultationID })"
+                       class="btn btn-success">
+                        评价服务
+                    </a>
+                }
+
+                <a href="@Url.Action("GenerateConsultationPDF", "PDF", new { id = Model.ConsultationID })"
+                   class="btn btn-info" target="_blank">
+                    导出PDF
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="panel panel-info">
+                <div class="panel-heading">咨询信息</div>
+                <div class="panel-body">
+                    <p><strong>咨询编号：</strong>@Model.ConsultationID</p>
+                    <p><strong>问题类型：</strong>@Model.ProblemType</p>
+                    <p><strong>当前状态：</strong>@Model.Status</p>
+                    <p><strong>创建时间：</strong>@Model.CreateTime.ToString("yyyy-MM-dd HH:mm")</p>
+                </div>
+            </div>
+
+            <div class="panel panel-default">
+                <div class="panel-heading">提示</div>
+                <div class="panel-body">
+                    <small>
+                        <ul>
+                            <li>文明交流，理性表达诉求</li>
+                            <li>咨询过程中可随时补充信息</li>
+                            <li>咨询结束后可以导出记录</li>
+                            <li>请对律师服务进行客观评价</li>
+                        </ul>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        // 自动滚动到最新消息
+        $(document).ready(function() {
+            var chatArea = $('.chat-area');
+            chatArea.scrollTop(chatArea[0].scrollHeight);
+        });
+    </script>
+}

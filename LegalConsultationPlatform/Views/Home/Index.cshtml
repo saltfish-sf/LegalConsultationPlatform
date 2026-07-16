@@ -1,0 +1,53 @@
+﻿@{
+    ViewBag.Title = "首页";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="jumbotron">
+    <h1>在线法律咨询平台</h1>
+    <p class="lead">专业的法律咨询服务，随时随地为您的法律问题提供解答</p>
+    @if (Session["UserID"] == null)
+    {
+        <p>
+            <a href="@Url.Action("Register", "Account")" class="btn btn-primary btn-lg">立即注册</a>
+            <a href="@Url.Action("Login", "Account")" class="btn btn-success btn-lg">登录咨询</a>
+        </p>
+    }
+    else if (Session["Role"].ToString() == "User")
+    {
+        <p><a href="@Url.Action("Create", "Consultation")" class="btn btn-primary btn-lg">发起法律咨询</a></p>
+    }
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="panel panel-info">
+            <div class="panel-heading">
+                <h3 class="panel-title">民事法律</h3>
+            </div>
+            <div class="panel-body">
+                <p>婚姻家庭、合同纠纷、房产纠纷、继承问题等民事法律咨询</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="panel panel-danger">
+            <div class="panel-heading">
+                <h3 class="panel-title">刑事法律</h3>
+            </div>
+            <div class="panel-body">
+                <p>刑事辩护、刑事自诉、刑事附带民事等刑事法律咨询</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="panel panel-warning">
+            <div class="panel-heading">
+                <h3 class="panel-title">劳动法</h3>
+            </div>
+            <div class="panel-body">
+                <p>劳动合同、工伤赔偿、劳动争议、社会保险等劳动法律咨询</p>
+            </div>
+        </div>
+    </div>
+</div>

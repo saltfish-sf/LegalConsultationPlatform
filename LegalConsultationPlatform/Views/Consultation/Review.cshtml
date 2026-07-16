@@ -1,0 +1,48 @@
+﻿@model LegalConsultationPlatform.ViewModels.ReviewViewModel
+@{
+    ViewBag.Title = "评价服务";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <h3 class="panel-title">评价律师服务</h3>
+                </div>
+                <div class="panel-body">
+                    @using (Html.BeginForm("Review", "Consultation", FormMethod.Post))
+                    {
+                        @Html.Hidden("ConsultationID", (int)ViewBag.ConsultationID)
+
+                        <div class="form-group">
+                            <label>评分</label>
+                            <div class="rating">
+                                <select name="Rating" class="form-control" required>
+                                    <option value="">请选择评分</option>
+                                    <option value="5">⭐⭐⭐⭐⭐ (非常满意)</option>
+                                    <option value="4">⭐⭐⭐⭐ (满意)</option>
+                                    <option value="3">⭐⭐⭐ (一般)</option>
+                                    <option value="2">⭐⭐ (不满意)</option>
+                                    <option value="1">⭐ (非常不满意)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>评价内容</label>
+                            <textarea name="Comment" class="form-control" rows="5"
+                                      placeholder="请输入您的评价意见..."></textarea>
+                        </div>
+
+                        <div class="form-group text-center">
+                            <button type="submit" class="btn btn-success">提交评价</button>
+                            <a href="@Url.Action("MyConsultations", "Consultation")" class="btn btn-default">返回</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,65 @@
+﻿@model List<LegalConsultationPlatform.Models.Consultations>
+@{
+    ViewBag.Title = "所有咨询";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <h2>所有咨询记录</h2>
+    <hr />
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            <p>暂无咨询记录</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>用户ID</th>
+                        <th>律师ID</th>
+                        <th>问题类型</th>
+                        <th>状态</th>
+                        <th>创建时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.ConsultationID</td>
+                            <td>@item.UserID</td>
+                            <td>@item.LawyerID</td>
+                            <td>@item.ProblemType</td>
+                            <td>
+                                @if (item.Status == "待接单")
+                                {
+                                    <span class="label label-warning">待接单</span>
+                                }
+                                else if (item.Status == "进行中")
+                                {
+                                    <span class="label label-info">进行中</span>
+                                }
+                                else
+                                {
+                                    <span class="label label-success">已完成</span>
+                                }
+                            </td>
+                            <td>@item.CreateTime.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>
+                                <a href="@Url.Action("Detail", "Consultation", new { id = item.ConsultationID })"
+                                   class="btn btn-info btn-sm">查看</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

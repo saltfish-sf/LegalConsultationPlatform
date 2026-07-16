@@ -1,0 +1,60 @@
+﻿@model List<LegalConsultationPlatform.Models.Users>
+@{
+    ViewBag.Title = "律师审核";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <h2>律师认证审核</h2>
+    <hr />
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            <p>当前没有待审核的律师</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>用户名</th>
+                        <th>手机号</th>
+                        <th>邮箱</th>
+                        <th>执业证号</th>
+                        <th>注册时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var lawyer in Model)
+                    {
+                        <tr>
+                            <td>@lawyer.UserID</td>
+                            <td>@lawyer.Username</td>
+                            <td>@lawyer.Phone</td>
+                            <td>@lawyer.Email</td>
+                            <td>@lawyer.LawyerLicense</td>
+                            <td>@lawyer.CreateTime.ToString("yyyy-MM-dd")</td>
+                            <td>
+                                <a href="@Url.Action("ApproveLawyer", "Admin", new { id = lawyer.UserID })"
+                                   class="btn btn-success btn-sm"
+                                   onclick="return confirm('确定批准该律师吗？')">
+                                    批准
+                                </a>
+                                <a href="@Url.Action("RejectLawyer", "Admin", new { id = lawyer.UserID })"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('确定拒绝该律师吗？')">
+                                    拒绝
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

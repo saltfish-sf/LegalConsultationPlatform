@@ -1,0 +1,62 @@
+﻿@model LegalConsultationPlatform.ViewModels.LoginViewModel
+@{
+    ViewBag.Title = "登录";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">用户登录</h3>
+                </div>
+                <div class="panel-body">
+                    @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+                    {
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="form-group">
+                            <label>用户名</label>
+                            @Html.TextBoxFor(m => m.Username, new { @class = "form-control", placeholder = "请输入用户名" })
+                            @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>密码</label>
+                            @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "请输入密码" })
+                            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>验证码</label>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    @Html.TextBoxFor(m => m.VerificationCode, new { @class = "form-control", placeholder = "请输入验证码" })
+                                </div>
+                                <div class="col-md-6">
+                                    <img src="@Url.Action("GetVerificationCode", "Account")"
+                                         onclick="this.src='@Url.Action("GetVerificationCode", "Account")?t='+new Date().getTime()"
+                                         style="cursor:pointer; height:34px;" title="点击刷新验证码" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">登录</button>
+                    }
+
+                    <div style="margin-top:15px;">
+                        <p>
+                            还没有账号？
+                            <a href="@Url.Action("Register", "Account")">注册普通用户</a> |
+                            <a href="@Url.Action("RegisterLawyer", "Account")">注册律师</a>
+                        </p>
+                        <p>
+                            <small>管理员账号：admin/admin123</small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

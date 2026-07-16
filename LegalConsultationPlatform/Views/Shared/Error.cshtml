@@ -1,0 +1,17 @@
+﻿@model System.Web.Mvc.HandleErrorInfo
+@{
+    ViewBag.Title = "错误";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="alert alert-danger">
+        <h2>发生错误</h2>
+        <p>抱歉，处理您的请求时发生了错误。</p>
+        @if (Model != null)
+        {
+            <p><strong>错误信息：</strong> @Model.Exception.Message</p>
+        }
+        <a href="@Url.Action("Index", "Home")" class="btn btn-primary">返回首页</a>
+    </div>
+</div>
